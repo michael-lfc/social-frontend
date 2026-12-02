@@ -2,8 +2,14 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { Tokens } from '../types/api';
 import { clearTokens, getTokens, saveTokens } from './tokens';
 
+const LOCAL_API_URL = 'http://localhost:3000/api/v1';
+const DEPLOYED_API_URL = 'https://social-backend-gray.vercel.app/api/v1';
+
+// VITE_API_URL wins if it is set. Otherwise: the live backend in a production
+// build, and the local backend while developing.
 export const API_URL: string =
-  import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api/v1';
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.PROD ? DEPLOYED_API_URL : LOCAL_API_URL);
 
 export const api = axios.create({ baseURL: API_URL });
 
