@@ -5,20 +5,11 @@ import { clearTokens, getTokens, saveTokens } from './tokens';
 const LOCAL_API_URL = 'http://localhost:3000/api/v1';
 const DEPLOYED_API_URL = 'https://social-backend-gray.vercel.app/api/v1';
 
-const configuredUrl: string | undefined = import.meta.env.VITE_API_URL;
-
-function isLocalAddress(url: string): boolean {
-  return /localhost|127\.0\.0\.1/.test(url);
-}
-
-// While developing: VITE_API_URL if set, otherwise the local backend.
-// In a production build: a local address is never used, so the live site
-// always talks to the deployed backend.
+// In a production build the live backend is always used.
+// While developing, VITE_API_URL (if set) or the local backend is used.
 export const API_URL: string = import.meta.env.PROD
-  ? configuredUrl && !isLocalAddress(configuredUrl)
-    ? configuredUrl
-    : DEPLOYED_API_URL
-  : (configuredUrl ?? LOCAL_API_URL);
+  ? DEPLOYED_API_URL
+  : (import.meta.env.VITE_API_URL ?? LOCAL_API_URL);
 
 export const api = axios.create({ baseURL: API_URL });
 
